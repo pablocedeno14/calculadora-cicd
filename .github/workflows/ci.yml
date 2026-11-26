@@ -1,0 +1,30 @@
+name: Pipeline CI-CD
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clonacion del repositorio
+        uses: actions/checkout@v6
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Instalacion de dependencias
+        run: python -m pip install -r requirements.txt
+      - name: Ejecucion de pruebas
+        run: python -m pytest -v
+      - name: Construccion del proyecto
+        run: python construir.py
+      - name: Guardar artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: calculadora
+          path: dist/calculadora.zip
+      - name: Simulacion de despliegue
+        run: echo 'Despliegue realizado correctamente en ambiente de pruebas'

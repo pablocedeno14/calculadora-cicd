@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora CI/CD</title>
+<style>
+* {box-sizing:border-box} body {margin:0;min-height:100vh;display:grid;place-items:center;background:#101827;color:#e9eefb;font:16px system-ui;padding:20px} main {width:min(100%,430px);padding:30px;background:#1d293d;border:1px solid #33435b;border-radius:20px;box-shadow:0 20px 60px #0004} small {color:#83baff;letter-spacing:.12em} h1 {margin:10px 0} p {color:#b7c6db} form {display:grid;gap:12px} input,select,button {font:inherit;padding:12px;border-radius:9px;width:100%;border:1px solid #52627a} input,select {color:white;background:#101827} button {background:#8bbdff;color:#10213b;font-weight:bold;cursor:pointer;border:0} .resultado {margin-top:18px;background:#163b34;color:#b3f4d5;padding:15px;border-radius:9px} .error {background:#522d36;color:#ffd2d8;padding:15px;border-radius:9px;margin-top:18px} footer {margin-top:24px;color:#a4b5ce;font-size:12px}
+</style>
+</head>
+<body><main>
+<small>PROYECTO DE INTEGRACIÓN CONTINUA</small>
+<h1>Calculadora web</h1><p>Realiza operaciones matemáticas básicas.</p>
+<form method="post">
+<label for="a">Primer número</label><input id="a" name="a" type="number" step="any" value="{{ a }}" required>
+<label for="operacion">Operación</label><select id="operacion" name="operacion">
+{% for valor, nombre in [('suma','Suma (+)'),('resta','Resta (−)'),('multiplicacion','Multiplicación (×)'),('division','División (÷)')] %}
+<option value="{{ valor }}" {% if operacion == valor %}selected{% endif %}>{{ nombre }}</option>
+{% endfor %}</select>
+<label for="b">Segundo número</label><input id="b" name="b" type="number" step="any" value="{{ b }}" required>
+<button type="submit">Calcular</button></form>
+{% if resultado is not none %}<div class="resultado">Resultado: <strong>{{ resultado }}</strong></div>{% endif %}
+{% if error %}<div class="error">{{ error }}</div>{% endif %}
+<footer>Python · Flask · Jenkins · GitHub Actions</footer>
+</main></body></html>
